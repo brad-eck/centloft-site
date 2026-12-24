@@ -1,13 +1,14 @@
-<!-- {"title": "{{Name}} for iPhone", "description": "{{tagline}} No bank login and no account. Not released yet.", "path": "/spend/"} -->
+<!-- {"title": "{{Name}}: {{kind}} for iPhone", "description": "{{tagline}} {{Name}} is {{kind}} for iPhone. No bank login and no account. Not released yet.", "path": "/spend/", "hero": true} -->
 <div class="hero">
 <div>
 <p class="status">In development. Not released yet.</p>
 <h1>{{tagline}}</h1>
-<p class="lead">We’re making {{name}} for iPhone. You type in what you spend. There’s no bank connection and no account.</p>
+<p class="lead">We’re making {{name}}, {{kind}} for iPhone. You type in what you spend. There’s no bank connection and no account.</p>
 <p><a class="button" href="#waitlist">About the waitlist</a></p>
 </div>
 <figure class="mockup">
 <div class="phone" aria-hidden="true">
+<svg class="phone-hills" focusable="false"><use href="#hills"/></svg>
 <div class="mock-field"><span>Amount</span><strong class="mock-amount">$4.50</strong></div>
 <div class="mock-field"><span>What for</span><strong>Coffee<i class="caret"></i></strong></div>
 <div class="mock-save">Save</div>
@@ -18,16 +19,19 @@
 
 <section aria-labelledby="benefits">
 <h2 id="benefits">Why write it down yourself?</h2>
-<div class="benefits">
+<div class="card benefits">
 <div>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
 <h3>Fast entry</h3>
 <p>Two fields: how much, and what for. Then you’re done.</p>
 </div>
 <div>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 9.5 12 4.5l8.5 5zM6.5 13v4M17.5 13v4M4 20.5h16M9.75 12.75l4.5 4.5M14.25 12.75l-4.5 4.5"/></svg>
 <h3>No bank login</h3>
 <p>The app never asks for your bank details, because it doesn’t connect to a bank.</p>
 </div>
 <div>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>
 <h3>Your data stays on your phone</h3>
 <p>There’s no account to create. What you enter is kept on your iPhone.</p>
 </div>
@@ -43,7 +47,7 @@
 <h2 id="waitlist-title">Join the waitlist</h2>
 <p class="notice" id="waitlist-status"><strong>The waitlist isn’t open yet.</strong> This is a preview of the form, so it’s switched off and can’t send anything.</p>
 <!-- Keep the fieldset disabled until the signup backend exists. -->
-<form method="post" aria-describedby="waitlist-status">
+<form class="card" method="post" aria-describedby="waitlist-status">
 <fieldset disabled>
 <legend class="visually-hidden">Waitlist signup</legend>
 <div class="field">

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>OopsLater</title>
-<meta name="description" content="OopsLater is working on a private spending tracker for iPhone. It is not released yet.">
+<meta name="description" content="OopsLater is working on Centloft, a private spending tracker for iPhone. It is not released yet.">
 <link rel="canonical" href="https://oopslater.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OopsLater">
 <meta property="og:title" content="OopsLater">
-<meta property="og:description" content="OopsLater is working on a private spending tracker for iPhone. It is not released yet.">
+<meta property="og:description" content="OopsLater is working on Centloft, a private spending tracker for iPhone. It is not released yet.">
 <meta property="og:image" content="https://oopslater.com/social.png">
 <meta property="og:image:alt" content="An amount and what it was for, written in two fields">
 <meta property="og:url" content="https://oopslater.com/">
@@ -18,14 +18,29 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="has-hero">
+<svg class="hills" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="fade-1" class="hill-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-2" class="hill-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-3" class="hill-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+<linearGradient id="side"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.55" stop-color="#fff"/></linearGradient>
+<mask id="soft-left" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#side)"/></mask>
+<symbol id="hills" viewBox="0 0 852 690" preserveAspectRatio="xMaxYMin slice">
+<circle cx="690" cy="200" r="275" fill="url(#fade-1)"/>
+<path d="M230 275C370 235 440 160 575 160C700 160 760 255 852 300V520H230Z" fill="url(#fade-2)" mask="url(#soft-left)"/>
+<path d="M430 440C570 430 600 297 750 297C795 297 825 308 852 320V690H430Z" fill="url(#fade-3)" mask="url(#soft-left)"/>
+</symbol>
+</defs>
+<use href="#hills"/>
+</svg>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">
 <a class="site-name" href="./">OopsLater</a>
 </header>
 <main id="main" class="wrap" tabindex="-1">
 <h1>OopsLater</h1>
-<p class="lead">We’re working on one thing right now: a private spending tracker for iPhone.</p>
+<p class="lead">We’re working on one thing right now: Centloft, a private spending tracker for iPhone.</p>
 <p>It has no bank connection and no account. It isn’t released yet.</p>
 <p><a class="button" href="./spend/">See what we’re making</a></p>
 </main>

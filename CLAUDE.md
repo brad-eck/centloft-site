@@ -29,12 +29,19 @@ These are promises to visitors. Do not weaken them without the owner's explicit 
 
 ## Content rules
 
-- The app has no final name. Name, tagline and addresses come only from `src/config.ts`.
-  In pages use `{{name}}` mid-sentence and `{{Name}}` at the start of one.
+- The app has no final name; "Centloft" is temporary. Name, tagline and addresses come only
+  from `src/config.ts`. In pages use `{{name}}` mid-sentence, `{{Name}}` at the start of one,
+  and `{{kind}}` for what the app is ("a private spending tracker").
 - Say clearly that the app is not released yet.
 - Privacy and terms are drafts with a visible "Draft" label. Do not invent legal claims
   or facts: write `[PLACEHOLDER]` where the owner must supply wording.
 - Pages must work on a phone, in dark mode, by keyboard, and with JavaScript off.
+
+## Visual style
+
+Warm off-white, forest green, sage hills, pill buttons and large rounded cards, with system
+fonts. Use the variables at the top of `web/static/styles.css` and keep text contrast at
+4.5:1 or better in light and dark. Don't show app features that aren't confirmed.
 
 ## Layout
 
