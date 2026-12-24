@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+
+# Secrets: never commit these
+.dev.vars*
+.env*
+!.dev.vars.example
+
+# Exported signups contain personal data
+exports/
+*.csv

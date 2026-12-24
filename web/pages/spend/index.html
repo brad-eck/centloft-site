@@ -1,0 +1,75 @@
+<!-- {"title": "{{Name}} for iPhone", "description": "{{tagline}} No bank login and no account. Not released yet.", "path": "/spend/"} -->
+<div class="hero">
+<div>
+<p class="status">In development. Not released yet.</p>
+<h1>{{tagline}}</h1>
+<p class="lead">We’re making {{name}} for iPhone. You type in what you spend. There’s no bank connection and no account.</p>
+<p><a class="button" href="#waitlist">About the waitlist</a></p>
+</div>
+<figure class="mockup">
+<div class="phone" aria-hidden="true">
+<div class="mock-field"><span>Amount</span><strong class="mock-amount">$4.50</strong></div>
+<div class="mock-field"><span>What for</span><strong>Coffee<i class="caret"></i></strong></div>
+<div class="mock-save">Save</div>
+</div>
+<figcaption>An early sketch of the entry screen: an amount, and what it was for. The design may change.</figcaption>
+</figure>
+</div>
+
+<section aria-labelledby="benefits">
+<h2 id="benefits">Why write it down yourself?</h2>
+<div class="benefits">
+<div>
+<h3>Fast entry</h3>
+<p>Two fields: how much, and what for. Then you’re done.</p>
+</div>
+<div>
+<h3>No bank login</h3>
+<p>The app never asks for your bank details, because it doesn’t connect to a bank.</p>
+</div>
+<div>
+<h3>Your data stays on your phone</h3>
+<p>There’s no account to create. What you enter is kept on your iPhone.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="privacy-note">
+<h2 id="privacy-note">This site is private too</h2>
+<p>We don’t use analytics, tracking pixels, cookies or third-party scripts here. The <a href="/spend/privacy/">draft privacy page</a> has the details.</p>
+</section>
+
+<section id="waitlist" aria-labelledby="waitlist-title">
+<h2 id="waitlist-title">Join the waitlist</h2>
+<p class="notice" id="waitlist-status"><strong>The waitlist isn’t open yet.</strong> This is a preview of the form, so it’s switched off and can’t send anything.</p>
+<!-- Keep the fieldset disabled until the signup backend exists. -->
+<form method="post" aria-describedby="waitlist-status">
+<fieldset disabled>
+<legend class="visually-hidden">Waitlist signup</legend>
+<div class="field">
+<label for="email">Email (required)</label>
+<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+</div>
+<p class="form-note">The questions below are optional. Your answers would help us decide what to build.</p>
+<div class="field">
+<label for="why-no-bank">Why don’t you link your bank?</label>
+<textarea id="why-no-bank" name="why_no_bank" rows="3" maxlength="500"></textarea>
+</div>
+<div class="field">
+<label for="current-method">How do you track spending now?</label>
+<textarea id="current-method" name="current_method" rows="3" maxlength="500"></textarea>
+</div>
+<div class="field">
+<label for="why-stopped">What made you stop using your last app?</label>
+<textarea id="why-stopped" name="why_stopped" rows="3" maxlength="500"></textarea>
+</div>
+<fieldset class="choices">
+<legend>Would you rather pay once or yearly?</legend>
+<label><input type="radio" name="payment" value="once"> Once</label>
+<label><input type="radio" name="payment" value="yearly"> Yearly</label>
+<label><input type="radio" name="payment" value="" checked> No answer</label>
+</fieldset>
+<button class="button" type="submit">Join the waitlist</button>
+</fieldset>
+</form>
+</section>
