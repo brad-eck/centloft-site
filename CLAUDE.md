@@ -1,4 +1,4 @@
-# OopsLater site
+# Lotta site
 
 A small static site about Lotta, an unreleased iPhone app: a landing page plus privacy,
 terms and support pages. Plain HTML and CSS, with a small TypeScript build script.
@@ -18,9 +18,12 @@ These are promises to visitors. Do not weaken them without the owner's explicit 
 
 ## Content rules
 
-- The app is called Lotta. Name, tagline and addresses come only
-  from `src/config.ts`. In pages use `{{name}}` mid-sentence, `{{Name}}` at the start of one,
+- The app and the site are called Lotta. Name, tagline and addresses come only from
+  `src/config.ts`. In pages use `{{name}}` mid-sentence, `{{Name}}` at the start of one,
   and `{{kind}}` for what the app is ("a private spending tracker").
+- Use `{{contactLink}}` for the contact email. It shows a placeholder until the owner sets
+  `contactEmail`. `siteUrl` is also empty until there is a domain; do not guess either one.
+- `web/static/social.png` contains the app name, so redraw it if the name changes.
 - Say clearly that the app is not released yet.
 - Privacy and terms are drafts with a visible "Draft" label. Do not invent legal claims
   or facts: write `[PLACEHOLDER]` where the owner must supply wording.

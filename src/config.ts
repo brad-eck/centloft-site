@@ -7,10 +7,12 @@ export const config = {
     kind: "a private spending tracker",
     tagline: "Write down what you spend. Keep it to yourself.",
   },
-  siteName: "OopsLater",
-  siteUrl: "https://oopslater.com",
+  // The site's full address, such as "https://example.com", with no slash at the end.
+  // While it is empty, pages leave out the tags that need it, including the preview image.
+  siteUrl: "",
   // Where the site sits on its host. Only the 404 page uses this, because it can
   // appear at any address. For username.github.io/my-repo/ write "/my-repo/".
-  basePath: "/centloft-site/",
-  contactEmail: "hello@oopslater.com",
+  basePath: "/lotta-site/",
+  // While this is empty, pages show a placeholder and the footer shows no address.
+  contactEmail: "",
 };

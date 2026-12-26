@@ -27,8 +27,6 @@ const values: Record<string, string> = {
   Name: capitalize(config.app.name),
   kind: config.app.kind,
   tagline: config.app.tagline,
-  siteName: config.siteName,
-  contactEmail: config.contactEmail,
 };
 
 /** Replace {{key}} with a config value. An unknown key is an error. */
@@ -39,6 +37,13 @@ export function fill(template: string): string {
     return value;
   });
 }
+
+const email = escapeHtml(config.contactEmail);
+
+/** HTML for {{contactLink}}: an email link, or a placeholder until an address is set. */
+export const contactLink = email
+  ? `<a href="mailto:${email}">${email}</a>`
+  : "[PLACEHOLDER: contact email]";
 
 /** Decorative background. Pages can draw it again with <use href="#hills">. */
 const hills = `<svg class="hills" aria-hidden="true" focusable="false">
@@ -61,20 +66,22 @@ const hills = `<svg class="hills" aria-hidden="true" focusable="false">
 export function renderPage(meta: PageMeta, body: string): string {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
-  const url = meta.path === undefined ? undefined : escapeHtml(config.siteUrl + meta.path);
+  const appName = escapeHtml(capitalize(config.app.name));
+  const siteUrl = escapeHtml(config.siteUrl);
+  const url = siteUrl && meta.path ? siteUrl + escapeHtml(meta.path) : "";
   const head = [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
     meta.noindex ? `<meta name="robots" content="noindex">` : "",
     url ? `<link rel="canonical" href="${url}">` : "",
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="${escapeHtml(config.siteName)}">`,
+    `<meta property="og:site_name" content="${appName}">`,
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
-    `<meta property="og:image" content="${escapeHtml(config.siteUrl)}/social.png">`,
-    `<meta property="og:image:alt" content="An amount and what it was for, written in two fields">`,
+    siteUrl ? `<meta property="og:image" content="${siteUrl}/social.png">` : "",
+    siteUrl ? `<meta property="og:image:alt" content="An amount and what it was for, written in two fields">` : "",
     url ? `<meta property="og:url" content="${url}">` : "",
-    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:card" content="${siteUrl ? "summary_large_image" : "summary"}">`,
   ].filter(Boolean);
 
   return `<!doctype html>
@@ -91,7 +98,7 @@ ${head.join("\n")}
 ${hills}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">
-<a class="site-name" href="/">${escapeHtml(config.siteName)}</a>
+<a class="site-name" href="/">${appName}</a>
 </header>
 <main id="main" class="wrap" tabindex="-1">
 ${body.trim()}
@@ -102,8 +109,7 @@ ${body.trim()}
 <a href="/spend/privacy/">Privacy</a>
 <a href="/spend/terms/">Terms</a>
 <a href="/spend/support/">Support</a>
-</nav>
-<a href="mailto:${escapeHtml(config.contactEmail)}">${escapeHtml(config.contactEmail)}</a>
+</nav>${email ? `\n${contactLink}` : ""}
 </footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
-# OopsLater site
+# Lotta site
 
-Static pages for OopsLater and Lotta, an unreleased iPhone app. There is no server
+Static pages for Lotta, an unreleased iPhone app. There is no server
 code, database, form or email sending.
 
 ## Change something
@@ -8,9 +8,14 @@ code, database, form or email sending.
 You need Node.js 22.19 or later. Run `npm install` once.
 
 1. Edit pages in `web/pages/`, styles in `web/static/styles.css`, or the app name,
-   tagline and addresses in `src/config.ts`.
+   tagline, web address and contact email in `src/config.ts`.
 2. Run `npm run build`. This rewrites `docs/`, so don't edit that folder by hand.
 3. Commit your change together with `docs/`.
+
+`siteUrl` and `contactEmail` are empty for now. Until you set them, pages show
+`[PLACEHOLDER: contact email]` and link previews have no image.
+
+If the app name changes, redraw `web/static/social.png` too, because the name is in the image.
 
 `npm run dev` builds the site and serves it on your computer.
 
@@ -31,8 +36,9 @@ GitHub Pages ignores them. Before the first deploy:
    OopsLater site with `/privacy-policy.html`, `/terms-of-service.html` and `/contact.html`.
    Deploying replaces that site, so check whether an app or App Store listing still links
    to those pages.
-2. **Set up email for the contact address in `src/config.ts`.** In December 2026 the domain
-   had no mail (MX) records. The support and privacy pages rely on this address.
+2. **Set `siteUrl` and `contactEmail`** in `src/config.ts`, and send a test message to the
+   address first. The support and privacy pages rely on it. In December 2026 oopslater.com
+   had no mail (MX) records. If you use another domain, change it in `wrangler.jsonc` too.
 3. **Fill in every `[PLACEHOLDER]`** in the privacy and terms pages. Then remove their
    "Draft" label, the notice below it and `"noindex": true`.
 4. **Set `basePath` to `"/"`** in `src/config.ts` and run `npm run build`.

@@ -6,7 +6,7 @@
 import { cpSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { config } from "../src/config.ts";
-import { escapeHtml, fill, renderPage, type PageMeta } from "../src/layout.ts";
+import { contactLink, escapeHtml, fill, renderPage, type PageMeta } from "../src/layout.ts";
 
 const root = join(import.meta.dirname, "..");
 const pagesDir = join(root, "web/pages");
@@ -28,8 +28,10 @@ for (const file of files) {
   meta.title = fill(meta.title);
   meta.description = fill(meta.description);
 
-  // Config values are plain text, so escape them when they go into HTML.
-  const body = source.slice(match[0].length).replace(/\{\{.*?\}\}/g, (tag) => escapeHtml(fill(tag)));
+  // Config values are plain text, so escape them. {{contactLink}} is already HTML.
+  const body = source.slice(match[0].length).replace(/\{\{.*?\}\}/g, (tag) =>
+    tag === "{{contactLink}}" ? contactLink : escapeHtml(fill(tag)),
+  );
 
   const outFile = join(outDir, file);
   mkdirSync(dirname(outFile), { recursive: true });
