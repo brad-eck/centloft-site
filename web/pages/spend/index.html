@@ -4,7 +4,6 @@
 <p class="status">In development. Not released yet.</p>
 <h1>{{tagline}}</h1>
 <p class="lead">We’re making {{name}}, {{kind}} for iPhone. You type in what you spend. There’s no bank connection and no account.</p>
-<p><a class="button" href="#waitlist">About the waitlist</a></p>
 </div>
 <figure class="mockup">
 <div class="phone" aria-hidden="true">
@@ -41,39 +40,4 @@
 <section aria-labelledby="privacy-note">
 <h2 id="privacy-note">This site is private too</h2>
 <p>We don’t use analytics, tracking pixels, cookies or third-party scripts here. The <a href="/spend/privacy/">draft privacy page</a> has the details.</p>
-</section>
-
-<section id="waitlist" aria-labelledby="waitlist-title">
-<h2 id="waitlist-title">Join the waitlist</h2>
-<p class="notice" id="waitlist-status"><strong>The waitlist isn’t open yet.</strong> This is a preview of the form, so it’s switched off and can’t send anything.</p>
-<!-- Keep the fieldset disabled until the signup backend exists. -->
-<form class="card" method="post" aria-describedby="waitlist-status">
-<fieldset disabled>
-<legend class="visually-hidden">Waitlist signup</legend>
-<div class="field">
-<label for="email">Email (required)</label>
-<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
-</div>
-<p class="form-note">The questions below are optional. Your answers would help us decide what to build.</p>
-<div class="field">
-<label for="why-no-bank">Why don’t you link your bank?</label>
-<textarea id="why-no-bank" name="why_no_bank" rows="3" maxlength="500"></textarea>
-</div>
-<div class="field">
-<label for="current-method">How do you track spending now?</label>
-<textarea id="current-method" name="current_method" rows="3" maxlength="500"></textarea>
-</div>
-<div class="field">
-<label for="why-stopped">What made you stop using your last app?</label>
-<textarea id="why-stopped" name="why_stopped" rows="3" maxlength="500"></textarea>
-</div>
-<fieldset class="choices">
-<legend>Would you rather pay once or yearly?</legend>
-<label><input type="radio" name="payment" value="once"> Once</label>
-<label><input type="radio" name="payment" value="yearly"> Yearly</label>
-<label><input type="radio" name="payment" value="" checked> No answer</label>
-</fieldset>
-<button class="button" type="submit">Join the waitlist</button>
-</fieldset>
-</form>
 </section>

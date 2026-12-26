@@ -234,35 +234,3 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
   font-weight: 600;
   text-align: center;
 }
-
-form { max-width: 40rem; }
-#waitlist .notice { max-width: 40rem; }
-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.field, .choices { margin-bottom: 1.25rem; }
-.field label, .choices legend { display: block; margin-bottom: 0.375rem; font-weight: 600; }
-.field input, .field textarea {
-  display: block;
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--field-line);
-  border-radius: 0.875rem;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-}
-.field textarea { resize: vertical; }
-.choices label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-right: 1.5rem; }
-.choices input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
-.form-note { color: var(--muted); }
-button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-fieldset:disabled input, fieldset:disabled textarea { background: transparent; border-style: dashed; cursor: not-allowed; }
-fieldset:disabled .button { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--field-line); cursor: not-allowed; text-decoration: none; }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
