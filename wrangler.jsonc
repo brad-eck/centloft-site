@@ -9,7 +9,7 @@
   "workers_dev": false,
   "preview_urls": false,
 
-  // Privacy: request logs would record URLs that contain email tokens.
+  // Privacy: keep request logs off.
   "observability": { "enabled": false },
 
   "assets": {

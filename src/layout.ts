@@ -57,7 +57,7 @@ const hills = `<svg class="hills" aria-hidden="true" focusable="false">
 <use href="#hills"/>
 </svg>`;
 
-/** Wrap trusted HTML in the shared page. Escape any user input in `body` first. */
+/** Wrap page HTML in the shared layout. */
 export function renderPage(meta: PageMeta, body: string): string {
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
